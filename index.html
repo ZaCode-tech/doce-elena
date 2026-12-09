@@ -241,6 +241,80 @@ section{padding:5.5rem 0}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+/* ---------- montador de caixa ---------- */
+.montador{background:linear-gradient(180deg,var(--creme-2),var(--creme));overflow:hidden}
+.mont-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:3.2rem;align-items:start}
+.caixa-palco{position:relative;max-width:560px;margin-inline:auto;width:100%;padding-top:2.2rem}
+.caixa-tampa{position:absolute;top:0;left:6%;right:6%;height:120px;background:linear-gradient(160deg,var(--velvet),var(--velvet-esc));border-radius:20px 20px 8px 8px;transform:rotate(-4deg);transform-origin:bottom left;box-shadow:var(--sombra);z-index:0}
+.caixa-tampa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;transform:translateX(-50%);background:rgba(251,243,231,.85)}
+.caixa-corpo{position:relative;z-index:1;background:linear-gradient(180deg,#FFF8EE,#F7E8D2);border:3px solid #EAD9BE;border-radius:18px 18px 26px 26px;box-shadow:var(--sombra);padding:1.4rem 1.4rem 0;overflow:hidden}
+.caixa-seda{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.caixa-grade{position:relative;z-index:2;display:grid;gap:.9rem;justify-items:center;padding:.6rem .2rem 1.2rem}
+.caixa-grade.col2{grid-template-columns:repeat(2,1fr)}
+.caixa-grade.col3{grid-template-columns:repeat(3,1fr)}
+.slot{position:relative;width:min(118px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.slot.vazio{border:3px dashed rgba(178,58,72,.35);background:rgba(255,253,248,.55);color:rgba(142,42,55,.55);font-family:var(--fonte-d);font-size:1.6rem}
+.slot.cookie{background:none;padding:0;transition:transform .2s}
+.slot.cookie:hover{transform:scale(1.06) rotate(-2deg)}
+.slot.cookie svg{width:100%;height:100%;filter:drop-shadow(0 12px 14px rgba(59,35,20,.35))}
+.slot .num{position:absolute;top:-4px;right:-2px;background:var(--velvet);color:#fff;font-size:.78rem;font-weight:800;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 10px rgba(59,35,20,.3);z-index:2}
+.caixa-frente{position:relative;z-index:3;margin:0 -1.4rem;background:linear-gradient(180deg,var(--velvet),var(--velvet-esc));color:var(--creme);text-align:center;padding:1.15rem 1rem 1.35rem}
+.caixa-frente::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:38px;transform:translateX(-50%);background:rgba(251,243,231,.9)}
+.caixa-frente .marca{position:relative;font-family:var(--fonte-d);font-size:1.5rem;font-weight:700;background:var(--creme);color:var(--choco);display:inline-block;padding:.25rem 1.1rem;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.caixa-frente .marca em{font-family:var(--fonte-m);font-style:normal;color:var(--velvet);font-size:1.8rem}
+.cartaozinho{position:relative;z-index:4;background:var(--branco);border-radius:6px 18px 6px 18px;box-shadow:var(--sombra);max-width:380px;margin:-1.4rem auto 0;padding:1.1rem 1.4rem 1.25rem;transform:rotate(-2deg);text-align:center;border-top:6px solid var(--rosa)}
+.cartaozinho .rotulo{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--velvet)}
+.cartaozinho p{font-family:var(--fonte-m);font-size:1.75rem;line-height:1.2;color:var(--choco);min-height:2.6rem;overflow-wrap:break-word}
+.cartaozinho p.vazio-msg{color:rgba(90,58,34,.45)}
+.mont-painel{background:var(--branco);border-radius:var(--raio);box-shadow:0 18px 44px -26px rgba(59,35,20,.4);padding:1.8rem}
+.mont-painel h3{font-size:1.35rem;margin-bottom:.9rem}
+.tamanhos{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.tamanho{flex:1;min-width:96px;border:2px solid var(--creme-2);background:var(--creme);border-radius:16px;padding:.8rem .6rem;font-weight:800;color:var(--choco);transition:border-color .2s,background .2s,transform .2s;min-height:56px}
+.tamanho small{display:block;font-weight:600;color:var(--choco-2);font-size:.82rem}
+.tamanho.ativo{border-color:var(--velvet);background:#FBEDEF;transform:translateY(-2px)}
+.tamanho .off{color:#2E7D3B}
+.sabor{display:grid;grid-template-columns:52px 1fr auto;gap:.9rem;align-items:center;padding:.75rem 0;border-top:1px solid var(--creme-2)}
+.sabor .mini{width:52px;height:52px}
+.sabor .mini svg{width:100%;height:100%}
+.sabor b{display:block;line-height:1.25}
+.sabor .preco-s{color:var(--choco-2);font-size:.92rem}
+.sabor .qtd{margin-top:0}
+.sabor .qtd button:disabled{opacity:.35;cursor:not-allowed}
+.progresso{height:12px;background:var(--creme-2);border-radius:999px;overflow:hidden;margin:1.2rem 0 .5rem}
+.progresso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--caramelo),var(--velvet));border-radius:999px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.progresso-txt{font-weight:700;color:var(--choco-2);font-size:.95rem}
+.upsell{display:none;background:#FBEDEF;border:2px dashed var(--velvet);border-radius:16px;padding:1rem 1.15rem;margin-top:1rem}
+.upsell.mostra{display:block}
+.upsell b{font-family:var(--fonte-d);font-size:1.15rem}
+.upsell p{color:var(--choco-2);font-size:.95rem;margin:.25rem 0 .8rem}
+.upsell button{background:var(--velvet);color:#fff;font-weight:800;border-radius:999px;padding:.75rem 1.3rem;min-height:48px}
+.mont-preco{background:var(--creme);border-radius:16px;padding:1.05rem 1.2rem;margin-top:1.2rem}
+.mont-preco .linha{margin-bottom:.35rem}
+.mont-preco .economia{color:#2E7D3B;font-weight:800}
+.mont-preco .total-caixa{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--creme-2);padding-top:.7rem;margin-top:.5rem}
+.mont-preco .total-caixa b{font-family:var(--fonte-d);font-size:1.9rem;color:var(--velvet-esc)}
+.campo-cartao{margin-top:1.3rem;display:grid;gap:.4rem}
+.campo-cartao label{font-weight:700}
+.campo-cartao textarea{font-family:var(--fonte-m);font-size:1.45rem;padding:.7rem 1rem;border:2px solid var(--creme-2);border-radius:14px;background:var(--creme);color:var(--choco);width:100%;resize:vertical}
+.campo-cartao textarea:focus{outline:none;border-color:var(--velvet)}
+.campo-cartao small{color:var(--choco-2)}
+.mont-acoes{display:grid;gap:.8rem;margin-top:1.4rem}
+.mont-acoes .btn{width:100%;justify-content:center}
+.mont-acoes .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-foto{background:var(--choco);color:var(--creme);font-weight:700;border-radius:999px;padding:1rem 1.7rem;min-height:52px;transition:transform .2s,background .25s}
+.btn-foto:hover{background:var(--choco-2);transform:translateY(-2px)}
+.item .composicao{display:block;color:var(--choco-2);font-size:.86rem;line-height:1.45;margin-top:.3rem}
+.item .cartao-msg{display:block;font-family:var(--fonte-m);font-size:1.15rem;color:var(--velvet-esc);margin-top:.2rem}
+@media (max-width:960px){
+  .mont-grid{grid-template-columns:1fr;gap:2.4rem}
+}
+@media (max-width:600px){
+  .mont-painel{padding:1.35rem 1.15rem}
+  .slot{width:min(96px,100%)}
+  .caixa-grade{gap:.6rem}
+  .sabor{grid-template-columns:44px 1fr auto;gap:.7rem}
+  .sabor .mini{width:44px;height:44px}
+}
 </style>
 </head>
 <body>
@@ -252,6 +326,7 @@ section{padding:5.5rem 0}
     <nav class="menu" aria-label="Navegação principal">
       <a href="#historia">Nossa história</a>
       <a href="#cardapio">Cardápio</a>
+      <a href="#montador">Monte sua caixa</a>
       <a href="#como-funciona">Como pedir</a>
       <a href="#entrega">Entrega</a>
     </nav>
@@ -271,7 +346,7 @@ section{padding:5.5rem 0}
         <p class="lead">A Doce Elena nasceu na cozinha de casa, inspirada na Elena — e hoje leva cookies artesanais, recheados e assados em pequenos lotes para a Taquara, Jacarepaguá e Nova Iguaçu.</p>
         <div class="hero-cta">
           <a class="btn" href="#cardapio">Ver o cardápio ↓</a>
-          <a class="btn btn-claro" href="https://www.instagram.com/doceelena__" target="_blank" rel="noopener">@doceelena__</a>
+          <a class="btn btn-claro" href="#montador">🎁 Monte sua caixa</a>
         </div>
         <p class="hero-nota" style="margin-top:1.3rem">o Elena Velvet é o queridinho da casa!</p>
       </div>
@@ -323,6 +398,66 @@ section{padding:5.5rem 0}
     </div>
   </section>
 
+  <!-- MONTADOR DE CAIXA -->
+  <section class="montador" id="montador">
+    <div class="wrap">
+      <div class="cab reveal">
+        <span class="eyebrow">do seu jeitinho ♡</span>
+        <h2>Monte sua caixa de cookies</h2>
+        <p>Escolha os sabores, veja a caixa encher em tempo real, escreva o cartãozinho e presenteie sem errar. Toque num cookie da caixa para tirar.</p>
+      </div>
+      <div class="mont-grid">
+        <div>
+          <div class="caixa-palco" id="caixaPalco" aria-label="Sua caixa de cookies sendo montada">
+            <div class="caixa-tampa" aria-hidden="true"></div>
+            <div class="caixa-corpo">
+              <svg class="caixa-seda" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,70 Q90,10 180,60 T360,55 T560,70 L560,0 L0,0 Z" fill="#F6D9E0" opacity=".75"/>
+                <path d="M0,110 Q120,45 240,95 T560,105 L560,0 L0,0 Z" fill="#FBEDEF" opacity=".8"/>
+                <path d="M0,420 L0,330 Q140,385 280,340 T560,335 L560,420 Z" fill="#F6D9E0" opacity=".55"/>
+              </svg>
+              <div class="caixa-grade col2" id="caixaGrade"></div>
+              <div class="caixa-frente"><span class="marca">Doce <em>Elena</em></span></div>
+            </div>
+            <div class="cartaozinho" aria-live="polite">
+              <span class="rotulo">cartãozinho</span>
+              <p id="cartaoPreview" class="vazio-msg">sua mensagem aparece aqui…</p>
+            </div>
+          </div>
+        </div>
+        <div class="mont-painel">
+          <h3>1 · Tamanho da caixa</h3>
+          <div class="tamanhos" id="tamanhos" role="group" aria-label="Tamanho da caixa"></div>
+          <h3>2 · Escolha os sabores</h3>
+          <div id="saboresLista"></div>
+          <div class="progresso" aria-hidden="true"><i id="progressoBarra"></i></div>
+          <p class="progresso-txt" id="progressoTxt" aria-live="polite"></p>
+          <div class="upsell" id="upsell">
+            <b id="upsellTitulo">Caixa cheia! 🎁</b>
+            <p id="upsellTexto"></p>
+            <button type="button" id="upsellBtn"></button>
+          </div>
+          <div class="mont-preco" aria-live="polite">
+            <div class="linha"><span>Cookies</span><span id="precoBruto">R$ 0,00</span></div>
+            <div class="linha economia" id="linhaDesconto" hidden><span>Desconto caixa de 9 (10% off)</span><span id="precoDesconto"></span></div>
+            <div class="total-caixa"><span>Total da caixa</span><b id="precoTotal">R$ 0,00</b></div>
+          </div>
+          <div class="campo-cartao">
+            <label for="mensagemCartao">3 · Mensagem do cartãozinho (opcional)</label>
+            <textarea id="mensagemCartao" rows="2" maxlength="90" placeholder="Ex.: Para a melhor mãe do mundo, com amor ♡"></textarea>
+            <small>Escrita à mão no cartão que acompanha a caixa.</small>
+          </div>
+          <div class="mont-acoes">
+            <button class="btn" id="adicionarCaixa" disabled>Adicionar caixa à sacola 🧺</button>
+            <button class="btn-foto" id="baixarImagem" type="button">📸 Gerar imagem da caixa pros stories</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
   <!-- COMO FUNCIONA -->
   <section class="como" id="como-funciona">
     <div class="wrap">
@@ -332,7 +467,7 @@ section{padding:5.5rem 0}
         <p>Do clique ao primeiro pedaço em quatro passos — sem cadastro, sem complicação.</p>
       </div>
       <div class="passos">
-        <div class="passo reveal"><b>01</b><h3>Monte sua sacola</h3><p>Escolha os cookies e kits do cardápio e adicione à sacola.</p></div>
+        <div class="passo reveal"><b>01</b><h3>Monte sua sacola</h3><p>Escolha do cardápio ou monte sua caixa de cookies do seu jeitinho, com cartãozinho.</p></div>
         <div class="passo reveal"><b>02</b><h3>Preencha a entrega</h3><p>Nome, WhatsApp e endereço. Levamos para Taquara, Jacarepaguá e Nova Iguaçu.</p></div>
         <div class="passo reveal"><b>03</b><h3>Pague no Pix</h3><p>QR Code ou copia-e-cola na hora, com o valor exato do pedido.</p></div>
         <div class="passo reveal"><b>04</b><h3>Receba e se apaixone</h3><p>Confirmamos o pagamento, assamos sua fornada e você recebe o comprovante por e-mail.</p></div>
@@ -386,6 +521,7 @@ section{padding:5.5rem 0}
         <ul>
           <li><a href="#historia">Nossa história</a></li>
           <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#montador">Monte sua caixa</a></li>
           <li><a href="#como-funciona">Como pedir</a></li>
           <li><a href="#entrega">Entrega</a></li>
         </ul>
@@ -528,12 +664,34 @@ $("#cards").innerHTML = PRODUTOS.map(p => `
   </article>`).join("");
 
 /* ---------- carrinho ---------- */
-let sacola = {};
+let sacola = {}, caixas = {};
 try { sacola = JSON.parse(localStorage.getItem("doce-elena-sacola") || "{}"); } catch(e) { sacola = {}; }
-Object.keys(sacola).forEach(id => { if (!PRODUTOS.find(p => p.id === id)) delete sacola[id]; });
+try { caixas = JSON.parse(localStorage.getItem("doce-elena-caixas") || "{}"); } catch(e) { caixas = {}; }
+Object.keys(sacola).forEach(id => { if (!PRODUTOS.find(p => p.id === id) && !caixas[id]) delete sacola[id]; });
+Object.keys(caixas).forEach(id => { if (!sacola[id]) delete caixas[id]; });
 
-function salvar(){ try { localStorage.setItem("doce-elena-sacola", JSON.stringify(sacola)); } catch(e){} }
-function itens(){ return Object.entries(sacola).map(([id,qtd]) => ({...PRODUTOS.find(p=>p.id===id), qtd})); }
+function salvar(){
+  try {
+    localStorage.setItem("doce-elena-sacola", JSON.stringify(sacola));
+    localStorage.setItem("doce-elena-caixas", JSON.stringify(caixas));
+  } catch(e){}
+}
+const IMG_CAIXA = "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=1600&auto=format&fit=crop";
+function itens(){
+  return Object.entries(sacola).map(([id,qtd]) => {
+    const prod = PRODUTOS.find(p=>p.id===id);
+    if (prod) return {...prod, qtd};
+    const cx = caixas[id];
+    return {id, nome:cx.nome, preco:cx.preco, composicao:cx.composicao, mensagem:cx.mensagem,
+            img:IMG_CAIXA, alt:"Caixa de cookies montada por você", qtd};
+  });
+}
+function composicaoHTML(i){
+  if (!i.composicao) return "";
+  const lista = i.composicao.map((n,idx)=>`${idx+1}. ${n}`).join(" · ");
+  return `<span class="composicao">${lista}</span>` +
+    (i.mensagem ? `<span class="cartao-msg">“${i.mensagem}”</span>` : "");
+}
 function subtotal(){ return itens().reduce((s,i)=>s+i.preco*i.qtd,0); }
 function taxa(){ const s=subtotal(); return s===0||s>=FRETE_GRATIS ? 0 : TAXA_ENTREGA; }
 function total(){ return subtotal()+taxa(); }
@@ -555,7 +713,7 @@ function renderSacola(){
       <img src="${i.img}" alt="${i.alt}">
       <div>
         <b>${i.nome}</b>
-        <span class="unit">${fmt(i.preco)} cada</span><br>
+        <span class="unit">${fmt(i.preco)} cada</span>${composicaoHTML(i)}<br>
         <span class="qtd">
           <button data-menos="${i.id}" aria-label="Diminuir">−</button>
           <strong>${i.qtd}</strong>
@@ -609,7 +767,7 @@ overlay.addEventListener("click", ()=>{ fecharDrawer(); fecharModal(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ fecharDrawer(); fecharModal(); } });
 
 function resumoHTML(){
-  const linhas = itens().map(i=>`<div class="linha"><span>${i.qtd}× ${i.nome}</span><span>${fmt(i.preco*i.qtd)}</span></div>`).join("");
+  const linhas = itens().map(i=>`<div class="linha"><span>${i.qtd}× ${i.nome}${i.composicao ? `<span class="composicao">${i.composicao.map((n,idx)=>`${idx+1}. ${n}`).join(" · ")}</span>` : ""}${i.mensagem ? `<span class="cartao-msg">“${i.mensagem}”</span>` : ""}</span><span>${fmt(i.preco*i.qtd)}</span></div>`).join("");
   return linhas +
     `<div class="linha"><span>Entrega</span><span>${taxa()===0?"Grátis":fmt(taxa())}</span></div>
      <div class="linha total" style="margin-bottom:0"><span>Total</span><span>${fmt(total())}</span></div>`;
@@ -690,7 +848,7 @@ $("#formCheckout").addEventListener("submit", e=>{
     loja:"Doce Elena", txid,
     cliente:{nome, email, telefone:whats,
       endereco:`${rua}, ${numero} — ${bairro}, CEP ${$("#fCep").value}${obs?` · Obs: ${obs}`:""}`},
-    itens: itens().map(i=>({nome:i.nome, qtd:i.qtd, preco:i.preco})),
+    itens: itens().map(i=>({nome: i.composicao ? nomeItemCaixa(i) : i.nome, qtd:i.qtd, preco:i.preco})),
     total: valor, pix: payload
   };
   $("#pixCopia").value = payload;
@@ -738,7 +896,7 @@ $("#confirmarPedido").addEventListener("click", async ()=>{
     <span>💬 <b>Dúvidas:</b> chama a gente no WhatsApp (24) 99317-6270.</span>`;
   $("#etapaPix").hidden=true; $("#etapaOk").hidden=false;
   modal.querySelector(".modal-caixa").scrollTop = 0;
-  sacola = {}; salvar(); renderSacola();
+  sacola = {}; caixas = {}; salvar(); renderSacola();
   btn.disabled = false; btn.textContent = "Já paguei, confirmar pedido ✓";
 });
 $("#fecharOk").addEventListener("click", fecharModal);
@@ -779,6 +937,361 @@ if (!reduzido && window.gsap){
   document.querySelectorAll(".reveal").forEach(el=>{ el.style.opacity=1; el.style.transform="none"; });
   document.querySelectorAll("[data-conta]").forEach(el=>{ el.textContent = el.dataset.conta; });
 }
+
+/* ---------- montador de caixa de cookies ---------- */
+const SABORES = [
+  {id:"classico-vovo",   nome:"Clássico da Vovó Lenita", preco:9.90,  base:"#D9A05B", borda:"#B97F3E", tipo:"gotas"},
+  {id:"favorito-papai",  nome:"Favorito do Papai",       preco:16.90, base:"#6B3F22", borda:"#4E2C15", tipo:"amendoim"},
+  {id:"chocolatudo-be",  nome:"Chocolatudo do Bê",       preco:17.90, base:"#4A2A18", borda:"#331B0E", tipo:"branco"},
+  {id:"elena-velvet",    nome:"Elena Velvet",            preco:18.90, base:"#9E2B3A", borda:"#7A1F2C", tipo:"velvet"},
+  {id:"cookie-mes",      nome:"Cookie do Mês",           preco:19.90, base:"#E4B978", borda:"#C08F45", tipo:"mes"}
+];
+const TAMANHOS_CAIXA = [4, 6, 9];
+const DESCONTO_CAIXA_9 = 0.10;
+let montagem = { tamanho: 4, sabores: [], mensagem: "" };
+
+function precoCaixa(saboresIds, tamanho){
+  const bruto = saboresIds.reduce((s,id)=>{
+    const f = SABORES.find(x=>x.id===id); return s + (f ? f.preco : 0);
+  }, 0);
+  const desconto = tamanho === 9 ? bruto * DESCONTO_CAIXA_9 : 0;
+  const r2 = v => Math.round(v*100)/100;
+  return { bruto: r2(bruto), desconto: r2(desconto), total: r2(bruto - desconto) };
+}
+function composicaoTexto(nomes){
+  return nomes.map((n,i)=>`${i+1}. ${n}`).join(", ");
+}
+function nomeItemCaixa(item){
+  let nome = `${item.nome} — ${composicaoTexto(item.composicao)}`;
+  if (item.mensagem) nome += ` · Cartão: "${item.mensagem}"`;
+  return nome;
+}
+
+const CHIPS = [[34,30],[58,24],[72,44],[46,52],[28,62],[64,70],[44,78],[76,66]];
+function cookieSVG(sabor){
+  let decor = "";
+  if (sabor.tipo === "gotas"){
+    decor = CHIPS.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3===0?6:4.5}" fill="#3B2314"/>`).join("");
+  } else if (sabor.tipo === "branco"){
+    decor = CHIPS.map(([x,y],i)=>`<rect x="${x-6}" y="${y-4}" width="12" height="8" rx="3" fill="#FFF3DC" transform="rotate(${i*37} ${x} ${y})"/>`).join("")
+      + `<circle cx="50" cy="50" r="13" fill="#5A3A22"/><circle cx="46" cy="46" r="5" fill="#7A5230"/>`;
+  } else if (sabor.tipo === "amendoim"){
+    decor = CHIPS.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="#E8C48A" transform="rotate(${i*43} ${x} ${y})"/>`).join("");
+  } else if (sabor.tipo === "velvet"){
+    decor = CHIPS.slice(0,6).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#FBEDEF"/>`).join("")
+      + `<circle cx="50" cy="50" r="15" fill="#FFF6EC"/><circle cx="44" cy="44" r="6" fill="#FFFFFF"/>`;
+  } else { /* mes */
+    decor = `<path d="M18 38 Q38 26 52 40 T86 34" fill="none" stroke="#E8A2B4" stroke-width="6" stroke-linecap="round"/>
+             <path d="M16 62 Q36 50 54 64 T88 58" fill="none" stroke="#B23A48" stroke-width="5" stroke-linecap="round"/>`
+      + CHIPS.slice(0,5).map(([x,y],i)=>`<rect x="${x-5}" y="${y-2}" width="10" height="4" rx="2" fill="${["#B23A48","#3E9B4F","#C98A4B","#5A3A22","#E8A2B4"][i]}" transform="rotate(${i*51} ${x} ${y})"/>`).join("");
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="52" r="45" fill="${sabor.borda}"/>
+    <circle cx="50" cy="48" r="45" fill="${sabor.base}"/>
+    <circle cx="38" cy="34" r="16" fill="rgba(255,255,255,.16)"/>
+    ${decor}
+  </svg>`;
+}
+
+function caixaCheia(){ return montagem.sabores.length >= montagem.tamanho; }
+function proximoTamanho(){
+  const i = TAMANHOS_CAIXA.indexOf(montagem.tamanho);
+  return i >= 0 && i < TAMANHOS_CAIXA.length-1 ? TAMANHOS_CAIXA[i+1] : null;
+}
+
+function renderTamanhos(){
+  $("#tamanhos").innerHTML = TAMANHOS_CAIXA.map(t=>`
+    <button type="button" class="tamanho ${t===montagem.tamanho?"ativo":""}" data-tamanho="${t}"
+      aria-pressed="${t===montagem.tamanho}" aria-label="Caixa de ${t} cookies${t===9?", com 10% de desconto":""}">
+      ${t} cookies<small>${t===9 ? '<span class="off">10% off 🎁</span>' : "caixa presenteável"}</small>
+    </button>`).join("");
+}
+function renderSabores(){
+  $("#saboresLista").innerHTML = SABORES.map(f=>{
+    const qtd = montagem.sabores.filter(id=>id===f.id).length;
+    return `<div class="sabor">
+      <span class="mini">${cookieSVG(f)}</span>
+      <span><b>${f.nome}</b><span class="preco-s">${fmt(f.preco)} cada</span></span>
+      <span class="qtd">
+        <button type="button" data-tirar="${f.id}" aria-label="Tirar um ${f.nome} da caixa" ${qtd===0?"disabled":""}>−</button>
+        <strong aria-label="${qtd} na caixa">${qtd}</strong>
+        <button type="button" data-por="${f.id}" aria-label="Adicionar um ${f.nome} na caixa">+</button>
+      </span>
+    </div>`;
+  }).join("");
+}
+function renderCaixa(animarIndice = -1){
+  const grade = $("#caixaGrade");
+  grade.className = "caixa-grade " + (montagem.tamanho === 4 ? "col2" : "col3");
+  let html = "";
+  for (let i=0;i<montagem.tamanho;i++){
+    const id = montagem.sabores[i];
+    if (id){
+      const f = SABORES.find(x=>x.id===id);
+      html += `<button type="button" class="slot cookie" data-slot="${i}"
+        aria-label="Cookie ${i+1}: ${f.nome}. Toque para tirar da caixa">
+        <span class="num">${i+1}</span>${cookieSVG(f)}</button>`;
+    } else {
+      html += `<div class="slot vazio" aria-hidden="true">+</div>`;
+    }
+  }
+  grade.innerHTML = html;
+  if (animarIndice >= 0 && !reduzido && window.gsap){
+    const el = grade.querySelector(`[data-slot="${animarIndice}"]`);
+    if (el) gsap.fromTo(el,
+      {y:-150, scale:.55, rotation:gsap.utils.random(-28,28), opacity:0},
+      {y:0, scale:1, rotation:0, opacity:1, duration:.65, ease:"bounce.out",
+       onComplete:()=>gsap.fromTo(el,{scaleY:.86},{scaleY:1,duration:.35,ease:"elastic.out(1,.45)"})});
+  }
+  const n = montagem.sabores.length, falta = montagem.tamanho - n;
+  $("#progressoBarra").style.width = (n/montagem.tamanho*100) + "%";
+  $("#progressoTxt").textContent = falta > 0
+    ? `${n} de ${montagem.tamanho} cookies — faltam ${falta} para fechar a caixa ♡`
+    : `Caixa de ${montagem.tamanho} completa! 🎁`;
+  const p = precoCaixa(montagem.sabores, montagem.tamanho);
+  $("#precoBruto").textContent = fmt(p.bruto);
+  $("#linhaDesconto").hidden = p.desconto <= 0;
+  if (p.desconto > 0) $("#precoDesconto").textContent = "− " + fmt(p.desconto);
+  $("#precoTotal").textContent = fmt(p.total);
+  const btn = $("#adicionarCaixa");
+  btn.disabled = !caixaCheia();
+  btn.textContent = caixaCheia()
+    ? `Adicionar caixa de ${montagem.tamanho} à sacola · ${fmt(p.total)} 🧺`
+    : `Adicionar caixa à sacola (faltam ${falta})`;
+  const prox = proximoTamanho(), up = $("#upsell");
+  if (caixaCheia() && prox){
+    up.classList.add("mostra");
+    $("#upsellTitulo").textContent = `Caixa de ${montagem.tamanho} cheia! 🎁`;
+    $("#upsellTexto").textContent = prox === 9
+      ? "Que tal a caixa de 9? Você mantém todos os cookies escolhidos, ganha espaço para mais 3 e ainda leva 10% de desconto."
+      : `Que tal a caixa de ${prox}? Você mantém todos os cookies escolhidos e ganha espaço para mais ${prox-montagem.tamanho}.`;
+    $("#upsellBtn").textContent = `Quero a caixa de ${prox} →`;
+  } else {
+    up.classList.remove("mostra");
+  }
+}
+function renderMontador(animarIndice = -1){
+  renderTamanhos(); renderSabores(); renderCaixa(animarIndice);
+}
+
+function sacudirCaixa(){
+  if (!reduzido && window.gsap)
+    gsap.fromTo("#caixaPalco", {x:-7}, {x:0, duration:.5, ease:"elastic.out(1,.3)"});
+}
+
+document.addEventListener("click", e=>{
+  const tam = e.target.closest("[data-tamanho]");
+  if (tam){
+    const novo = +tam.dataset.tamanho;
+    if (novo === montagem.tamanho) return;
+    montagem.tamanho = novo;
+    if (montagem.sabores.length > novo){
+      montagem.sabores = montagem.sabores.slice(0, novo);
+      toast(`Caixa de ${novo}: mantivemos os ${novo} primeiros cookies 🍪`);
+    }
+    renderMontador();
+    return;
+  }
+  const por = e.target.closest("[data-por]");
+  if (por){
+    if (caixaCheia()){
+      sacudirCaixa();
+      const prox = proximoTamanho();
+      toast(prox ? `Caixa cheia! Amplie para ${prox} cookies 🎁` : "Caixa de 9 cheia — é o maior tamanho! 🎁");
+      renderCaixa();
+      return;
+    }
+    montagem.sabores.push(por.dataset.por);
+    renderMontador(montagem.sabores.length - 1);
+    return;
+  }
+  const tirar = e.target.closest("[data-tirar]");
+  if (tirar){
+    const i = montagem.sabores.lastIndexOf(tirar.dataset.tirar);
+    if (i >= 0) montagem.sabores.splice(i,1);
+    renderMontador();
+    return;
+  }
+  const slot = e.target.closest("[data-slot]");
+  if (slot){
+    const i = +slot.dataset.slot;
+    const nome = SABORES.find(x=>x.id===montagem.sabores[i]).nome;
+    const remover = ()=>{ montagem.sabores.splice(i,1); renderMontador(); toast(`${nome} saiu da caixa`); };
+    if (!reduzido && window.gsap)
+      gsap.to(slot, {y:-70, scale:.6, rotation:18, opacity:0, duration:.35, ease:"power2.in", onComplete:remover});
+    else remover();
+  }
+});
+
+$("#upsellBtn").addEventListener("click", ()=>{
+  const prox = proximoTamanho();
+  if (!prox) return;
+  montagem.tamanho = prox;
+  renderMontador();
+  toast(`Caixa ampliada para ${prox} cookies — suas escolhas continuam aí 🎁`);
+});
+
+$("#mensagemCartao").addEventListener("input", e=>{
+  montagem.mensagem = e.target.value.trim();
+  const prev = $("#cartaoPreview");
+  prev.textContent = montagem.mensagem || "sua mensagem aparece aqui…";
+  prev.classList.toggle("vazio-msg", !montagem.mensagem);
+});
+
+$("#adicionarCaixa").addEventListener("click", ()=>{
+  if (!caixaCheia()) return;
+  const p = precoCaixa(montagem.sabores, montagem.tamanho);
+  const id = "caixa-" + Date.now().toString(36);
+  caixas[id] = {
+    nome: `Caixa montada (${montagem.tamanho} cookies)`,
+    preco: p.total,
+    composicao: montagem.sabores.map(sid=>SABORES.find(x=>x.id===sid).nome),
+    mensagem: montagem.mensagem,
+    tamanho: montagem.tamanho
+  };
+  sacola[id] = (sacola[id]||0) + 1;
+  salvar(); renderSacola();
+  toast("Sua caixa entrou na sacola 🧺🎁");
+  montagem.sabores = []; montagem.mensagem = "";
+  $("#mensagemCartao").value = "";
+  $("#cartaoPreview").textContent = "sua mensagem aparece aqui…";
+  $("#cartaoPreview").classList.add("vazio-msg");
+  renderMontador();
+  abrirDrawer();
+});
+
+/* imagem compartilhável (stories 1080x1920) */
+function desenharCookieCanvas(ctx, sabor, cx, cy, r){
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy + r*.07, r, 0, Math.PI*2);
+  ctx.fillStyle = sabor.borda; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.fillStyle = sabor.base; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx - r*.28, cy - r*.3, r*.34, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.fill();
+  const u = r/50;
+  CHIPS.forEach(([x,y],i)=>{
+    const px = cx + (x-50)*u, py = cy + (y-50)*u;
+    ctx.beginPath();
+    if (sabor.tipo === "gotas"){ ctx.arc(px,py,(i%3===0?6:4.5)*u,0,Math.PI*2); ctx.fillStyle="#3B2314"; ctx.fill(); }
+    else if (sabor.tipo === "branco"){ ctx.fillStyle="#FFF3DC"; ctx.fillRect(px-6*u,py-4*u,12*u,8*u); }
+    else if (sabor.tipo === "amendoim"){ ctx.ellipse(px,py,7*u,4.5*u,i*.7,0,Math.PI*2); ctx.fillStyle="#E8C48A"; ctx.fill(); }
+    else if (sabor.tipo === "velvet" && i<6){ ctx.arc(px,py,4*u,0,Math.PI*2); ctx.fillStyle="#FBEDEF"; ctx.fill(); }
+    else if (sabor.tipo === "mes" && i<5){ ctx.fillStyle=["#B23A48","#3E9B4F","#C98A4B","#5A3A22","#E8A2B4"][i]; ctx.fillRect(px-5*u,py-2*u,10*u,4*u); }
+  });
+  if (sabor.tipo === "velvet" || sabor.tipo === "branco"){
+    ctx.beginPath(); ctx.arc(cx,cy,r*.3,0,Math.PI*2);
+    ctx.fillStyle = sabor.tipo === "velvet" ? "#FFF6EC" : "#5A3A22"; ctx.fill();
+  }
+  ctx.restore();
+}
+async function gerarImagemCaixa(){
+  if (!montagem.sabores.length){ toast("Monte sua caixa primeiro 🍪"); return; }
+  try { await document.fonts.ready; } catch(e){}
+  const W = 1080, H = 1920;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  if (!ctx.roundRect) ctx.roundRect = function(x,y,w,h){ this.rect(x,y,w,h); };
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,"#FBF3E7"); grad.addColorStop(1,"#F5E7D3");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = "rgba(232,162,180,.45)";
+  ctx.beginPath(); ctx.arc(940,180,300,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "rgba(201,138,75,.3)";
+  ctx.beginPath(); ctx.arc(90,1720,260,0,Math.PI*2); ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#B23A48";
+  ctx.font = "700 64px Caveat, cursive";
+  ctx.fillText("montei do meu jeitinho ♡", W/2, 170);
+  ctx.fillStyle = "#3B2314";
+  ctx.font = "700 96px Fraunces, serif";
+  ctx.fillText("Minha caixa", W/2, 285);
+  ctx.fillStyle = "#B23A48";
+  ctx.font = "italic 700 96px Fraunces, serif";
+  ctx.fillText("Doce Elena", W/2, 395);
+  /* caixa */
+  const bx = 110, bw = W-220, by = 480, bh = 760;
+  ctx.fillStyle = "#FFF8EE";
+  ctx.strokeStyle = "#EAD9BE"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 36); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(246,217,224,.8)";
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, 170, 36); ctx.fill();
+  const cols = montagem.tamanho === 4 ? 2 : 3;
+  const rows = Math.ceil(montagem.tamanho/cols);
+  const cellW = bw/cols, cellH = (bh-190)/rows;
+  const r = Math.min(cellW, cellH) * .38;
+  for (let i=0;i<montagem.tamanho;i++){
+    const cx = bx + cellW*(i%cols) + cellW/2;
+    const cy = by + 60 + cellH*Math.floor(i/cols) + cellH/2;
+    const id = montagem.sabores[i];
+    if (id){
+      desenharCookieCanvas(ctx, SABORES.find(x=>x.id===id), cx, cy, r);
+      ctx.beginPath(); ctx.arc(cx+r*.78, cy-r*.78, 30, 0, Math.PI*2);
+      ctx.fillStyle = "#B23A48"; ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "800 34px Outfit, sans-serif";
+      ctx.fillText(String(i+1), cx+r*.78, cy-r*.78+12);
+    } else {
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.setLineDash([14,12]); ctx.strokeStyle = "rgba(178,58,72,.4)"; ctx.lineWidth = 5;
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  ctx.fillStyle = "#B23A48";
+  ctx.beginPath(); ctx.roundRect(bx, by+bh-150, bw, 150, [0,0,36,36]); ctx.fill();
+  ctx.fillStyle = "rgba(251,243,231,.9)";
+  ctx.fillRect(W/2-26, by+bh-150, 52, 150);
+  ctx.fillStyle = "#FBF3E7";
+  ctx.beginPath(); ctx.roundRect(W/2-215, by+bh-118, 430, 86, 43); ctx.fill();
+  ctx.fillStyle = "#3B2314"; ctx.font = "700 52px Fraunces, serif";
+  ctx.fillText("Doce Elena", W/2, by+bh-60);
+  /* composição + cartão */
+  const nomes = montagem.sabores.map(id=>SABORES.find(x=>x.id===id).nome);
+  ctx.fillStyle = "#5A3A22"; ctx.font = "500 40px Outfit, sans-serif";
+  const linhas = [];
+  let atual = "";
+  composicaoTexto(nomes).split(", ").forEach(parte=>{
+    if ((atual + " " + parte).length > 42){ linhas.push(atual); atual = parte; }
+    else atual = atual ? atual + ", " + parte : parte;
+  });
+  if (atual) linhas.push(atual);
+  linhas.slice(0,4).forEach((l,i)=>ctx.fillText(l, W/2, 1355 + i*56));
+  let y = 1355 + Math.min(linhas.length,4)*56 + 30;
+  if (montagem.mensagem){
+    ctx.fillStyle = "#FFFDF8";
+    ctx.beginPath(); ctx.roundRect(190, y, W-380, 190, 24); ctx.fill();
+    ctx.fillStyle = "#E8A2B4"; ctx.fillRect(190, y, W-380, 14);
+    ctx.fillStyle = "#3B2314"; ctx.font = "700 62px Caveat, cursive";
+    const msg = montagem.mensagem;
+    const meio = Math.ceil(msg.length/2);
+    const corte = msg.lastIndexOf(" ", meio) > 0 ? msg.lastIndexOf(" ", meio) : meio;
+    if (msg.length > 34){
+      ctx.fillText(msg.slice(0,corte), W/2, y+92);
+      ctx.fillText(msg.slice(corte+1), W/2, y+160);
+    } else ctx.fillText(msg, W/2, y+118);
+    y += 230;
+  }
+  const p = precoCaixa(montagem.sabores, montagem.tamanho);
+  ctx.fillStyle = "#8E2A37"; ctx.font = "700 58px Fraunces, serif";
+  ctx.fillText(fmt(p.total), W/2, Math.min(y+40, 1800));
+  ctx.fillStyle = "#5A3A22"; ctx.font = "600 42px Outfit, sans-serif";
+  ctx.fillText("@doceelena__ · Taquara · Jacarepaguá · Nova Iguaçu", W/2, 1865);
+  cv.toBlob(async blob=>{
+    if (!blob){ toast("Não consegui gerar a imagem 😢"); return; }
+    const arquivo = new File([blob], "minha-caixa-doce-elena.png", {type:"image/png"});
+    if (navigator.canShare && navigator.canShare({files:[arquivo]})){
+      try { await navigator.share({files:[arquivo], title:"Minha caixa Doce Elena"}); return; }
+      catch(e){ if (e && e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "minha-caixa-doce-elena.png";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    toast("Imagem da caixa gerada 📸");
+  }, "image/png");
+}
+$("#baixarImagem").addEventListener("click", gerarImagemCaixa);
+
+renderMontador();
 
 renderSacola();
 </script>
